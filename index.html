@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<header class="hero">
+  <img src="logo.png" alt="Design Store Logo" class="logo">
+  <h1>Design Store</h1>
+  <p>نحوّل أفكارك إلى تجارب رقمية احترافية</p>
+  <a href="https://wa.me/218922925816" class="cta">اطلب خدمتك الآن</a>
+</header>
+
+<section class="services reveal">
+  <h2>الخدمات</h2>
+  <div class="grid">
+    <div class="card">🎨<h3>تصميم جرافيك</h3><p>هوية بصرية ومواد تسويقية احترافية</p></div>
+    <div class="card">💻<h3>تصميم مواقع</h3><p>مواقع سريعة ومتجاوبة</p></div>
+    <div class="card">📋<h3>نماذج Tally</h3><p>نماذج ذكية لجمع البيانات</p></div>
+    <div class="card">🛠️<h3>صيانة كمبيوتر</h3><p>حلول سوفتوير وهاردوير</p></div>
+  </div>
+</section>
+
+<section class="portfolio reveal">
+  <h2>بعض من أعمالي</h2>
+  <div class="grid">
+    <div class="card portfolio-item">
+      <img src="front-development.png" alt="web design">
+      <div class="overlay">موقع جامعة طبرق</div> https://tu.edu.ly
+    </div>
+    <div class="card portfolio-item">
+      <img src="front-development.png" alt="web design">
+      <div class="overlay">موقع جمعية فتاة ليبيا</div> https://fatatlibya.ly
+    </div>
+    <div class="card portfolio-item">
+      <img src="webpage-list.png" alt="Foems">
+      <div class="overlay">نموذج لنادي الصقور</div> https://tally.so/r/ODj6Qg
+    </div>
+  </div>
+</section>
+
+<section class="contact reveal">
+  <h2>تواصل معي</h2>
+  <div class="buttons">
+    <a href="https://wa.me/218922925816" target="_blank">WhatsApp</a>
+    <a href="https://t.me/TAWF33Q" target="_blank">Telegram</a>
+    <a href="mailto:figacoder@gmail.com">Email</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Design Store</p>
+</footer>
+
+<script>
+// Scroll Animation
+const reveals = document.querySelectorAll('.reveal');
+window.addEventListener('scroll', () => {
+  reveals.forEach(el => {
+    const top = el.getBoundingClientRect().top;
+    if (top < window.innerHeight - 100) {
+      el.classList.add('active');
+    }
+  });
+});
+</script>
+
+</body>
+</html>

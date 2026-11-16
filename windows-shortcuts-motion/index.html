@@ -100,6 +100,7 @@ body.render #ui{display:none}
 <div id="stage"><div id="progress"></div></div>
 <div id="ui"><button id="pp">Pause</button><input id="scrub" type="range" min="0" max="1000" value="0"><span id="tc">0.0s</span></div>
 
+<script src="vo/vo.js"></script>
 <script>
 // ---------- helpers ----------
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
@@ -160,8 +161,17 @@ const KW={Ctrl:250,Alt:230,Tab:230,Shift:260,Win:200};
 const kw=l=>KW[l]||170;
 
 // ---------- timeline ----------
-const INTRO=4.4, SD=5.8, OUTRO=6.6, WIPE=0.7;
-const TOTAL=INTRO+SHORT.length*SD+OUTRO;
+// scene lengths follow the voice-over: scene i plays vo_i (the outro line runs on into the end card)
+const WIPE=0.7, VO_OFF=0.35, OUT_CR=6.75; // OUT_CR: where "جميع الحقوق محفوظة" starts inside the outro line
+const VOD=window.VO||[]; const vd=i=>VOD[i]||0;
+const DUR=[Math.max(4.4,VO_OFF+vd(0)+0.5)];
+SHORT.forEach((s,i)=>DUR.push(Math.max(5.8,VO_OFF+vd(i+1)+0.9)));
+DUR.push(VOD.length?VO_OFF+OUT_CR-0.25:6.6);
+DUR.push(5.2);
+const STARTS=[];DUR.reduce((a,d,i)=>(STARTS[i]=a,a+d),0);
+const TOTAL=STARTS[STARTS.length-1]+DUR[DUR.length-1];
+const TRS=['circle','diag','slide','split','zoom'];
+const trOf=i=>i===DUR.length-1?'zoom':TRS[(i-1)%TRS.length];
 const stage=document.getElementById('stage');
 const SC=[]; const EVENTS=[];
 
@@ -180,6 +190,19 @@ function setKey(k,a,d,c){
 function pressAmt(l,list){let a=0;for(const [dn,up] of list){if(l>=dn&&l<up+.12){a=Math.max(a,l<up?clamp((l-dn)/.07):1-clamp((l-up)/.12));}}return a;}
 function keysHTML(keys,big=true){return keys.map(([l,h],i)=>(i?'<div class="plus">+</div>':'')+`<div class="key" style="width:${kw(l)}px"><div class="cap ${l.length===1?'big':''}">${l==='Win'?WIN():l}</div>${h?`<div class="hint">${h}</div>`:''}</div>`).join('');}
 
+// ---------- per-demo sound cues (seconds into the scene; T = moment of the shortcut) ----------
+const SFX={
+ copy:T=>[[T+.05,'swoosh'],[T+.9,'pop'],[T+1.05,'chime']],
+ paste:T=>[[T+.05,'swoosh'],[T+.85,'pop'],[T+1.05,'chime']],
+ cut:T=>[[T+.02,'snip'],[T+.2,'snip'],[T+.45,'swoosh'],[T+1.3,'pop'],[T+1.45,'chime']],
+ undo:T=>[[.9,'drop'],[T,'rewind'],[T+.45,'pop'],[T+.85,'chime']],
+ selall:T=>[0,1,2,3,4,5].map(i=>[T+.05+i*.09,'tick']).concat([[T+.8,'chime']]),
+ save:T=>[[T,'pop'],[T+1.1,'chime']],
+ alttab:T=>[[T,'pop'],[4.0,'swoosh'],[4.2,'chime']],
+ wind:T=>[[T,'swoosh'],[T+.6,'pop'],[T+.75,'chime']],
+ snip:T=>[[T,'pop'],[T+1.25,'shutter'],[T+1.65,'swoosh'],[T+1.7,'chime']],
+ lock:T=>[[T,'swoosh'],[T+.75,'lock'],[T+1.1,'chime']],
+};
 // ---------- demos ----------
 const DEMOS={
 copy:{html:s=>`${titlebar('صوري','#F72585')}
@@ -320,9 +343,10 @@ SHORT.forEach((s,idx)=>{
  const n=s.keys.length;
  const P=s.p||s.keys.map((_,i)=>i<n-1?[[1.5+i*.4,4.0]]:[[1.5+i*.4,1.5+i*.4+.3]]);
  const T=P[n-1][0][0];
- const start=INTRO+idx*SD;
+ const start=STARTS[idx+1];
  P.forEach(list=>list.forEach(([dn])=>EVENTS.push({t:start+dn,type:'key'})));
- EVENTS.push({t:start,type:'whoosh'});
+ EVENTS.push({t:start,type:'whoosh',v:trOf(idx+1)});
+ (SFX[s.id]||(()=>[]))(T).forEach(([o,type])=>EVENTS.push({t:start+o,type}));
  const q=sel=>el.querySelector(sel);
  SC.push({el,start,up(l,t){blobs(el,t);
   const pi=easeOut(prog(l,.25,.4));tf(q('.pill'),{y:-30*(1-pi),o:pi});
@@ -337,16 +361,34 @@ SHORT.forEach((s,idx)=>{
 
 // ---------- outro ----------
 (function(){const el=makeScene('linear-gradient(135deg,#FF7A00 0%,#F72585 60%,#7B2FF7 120%)');
- const start=INTRO+SHORT.length*SD;
+ const start=STARTS[SHORT.length+1];
  el.insertAdjacentHTML('beforeend',`<div class="ctr ot" style="top:110px;font-size:110px;font-weight:900;text-shadow:0 8px 0 rgba(0,0,0,.14)">احفظها وجرّبها بنفسك!</div>`+
   SHORT.map((s,i)=>{const col=i%5,row=Math.floor(i/5);return `<div class="card c${i}" style="right:${138+col*336}px;top:${330+row*256}px"><div class="strip" style="background:${s.c}"></div><div class="k" style="color:${s.c}">${s.keys.map(k=>k[0]).join(' + ')}</div><div class="w">${s.title}</div></div>`}).join('')+
   `<div class="ctr ob" style="top:880px;font-size:54px;font-weight:800">كلما تدرّبت أكثر، صرت أسرع</div>`);
- EVENTS.push({t:start,type:'whoosh'});
+ EVENTS.push({t:start,type:'whoosh',v:trOf(SHORT.length+1)});
+ for(let i=0;i<10;i++)EVENTS.push({t:start+.7+i*.09,type:'tick'});
  SC.push({el,start,up(l,t){blobs(el,t);const q=s=>el.querySelector(s);
   const a=backOut(prog(l,.35,.55));tf(q('.ot'),{y:60*(1-a),o:prog(l,.35,.25)});
   for(let i=0;i<10;i++){const c=backOut(prog(l,.7+i*.09,.45));tf(q('.c'+i),{y:Math.sin(t*1.4+i)*4*prog(l,2,.5),s:c,o:c>0?1:0});}
   const b=easeOut(prog(l,1.9,.5));tf(q('.ob'),{y:30*(1-b),o:b});}});
 })();
+
+// ---------- end card ----------
+(function(){const el=makeScene('linear-gradient(135deg,#4A1270 0%,#7B1FA2 55%,#F72585 135%)');
+ const start=STARTS[DUR.length-1];
+ el.insertAdjacentHTML('beforeend',`<div class="ctr lg" style="top:120px"><div style="display:inline-block;background:#fff;border-radius:56px;padding:26px;box-shadow:0 34px 80px rgba(0,0,0,.35)"><img src="logo.png" style="width:400px;height:400px;display:block"></div></div>
+  <div class="ctr cr1" style="top:640px;font-size:84px;font-weight:900;text-shadow:0 8px 0 rgba(0,0,0,.15)">جميع الحقوق محفوظة لـ <span class="ltr">DesignStore</span></div>
+  <div class="ctr cr2" style="top:790px;font-size:46px;font-weight:700;opacity:.9"><span class="ltr">© 2026 DesignStore</span></div>
+  <div class="shine" style="position:absolute;top:0;bottom:0;width:260px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent)"></div>`);
+ EVENTS.push({t:start,type:'whoosh',v:'zoom'},{t:start+.45,type:'boom'},{t:start+1.0,type:'chime'});
+ SC.push({el,start,up(l,t){blobs(el,t);const q=s=>el.querySelector(s);
+  const a=backOut(prog(l,.3,.7));tf(q('.lg'),{s:.5+.5*a,r:-8*(1-easeOut(prog(l,.3,.7))),o:prog(l,.3,.2)});
+  const b=easeOut(prog(l,.8,.5));tf(q('.cr1'),{y:50*(1-b),o:b});
+  const c=easeOut(prog(l,1.1,.5));tf(q('.cr2'),{y:30*(1-c),o:.9*c});
+  tf(q('.shine'),{x:-400+2700*easeInOut(prog(l,1.4,1.2)),o:1});}});
+})();
+for(let i=0;i<VOD.length;i++)EVENTS.push({t:STARTS[i]+VO_OFF,type:'vo',file:`vo/vo_${String(i).padStart(2,'0')}.wav`});
+EVENTS.push({t:1.25,type:'boom'});
 
 // progress dots
 const PR=document.getElementById('progress');PR.innerHTML=SHORT.map(()=>'<i></i>').join('');
@@ -356,9 +398,15 @@ function render(t){
  SC.forEach((sc,i)=>{const l=t-sc.start,next=SC[i+1];
   if(l<0||(next&&t>next.start+WIPE)){sc.el.style.display='none';return;}
   sc.el.style.display='block';
-  if(i>0&&l<WIPE){sc.el.style.clipPath=`circle(${easeInOut(l/WIPE)*1800}px at 74% 74%)`;}else sc.el.style.clipPath='none';
+  const e=sc.el.style;e.clipPath='none';e.transform='none';e.opacity=1;
+  if(i>0&&l<WIPE){const p=easeInOut(l/WIPE),ty=trOf(i);
+   if(ty==='circle')e.clipPath=`circle(${p*1800}px at 74% 74%)`;
+   else if(ty==='diag'){const x=1920-p*2520;e.clipPath=`polygon(${x}px 0,1920px 0,1920px 1080px,${x+600}px 1080px)`;}
+   else if(ty==='slide'){e.transform=`translateX(${-(1-p)*1920}px)`;e.boxShadow='0 0 80px rgba(0,0,0,.35)';}
+   else if(ty==='split')e.clipPath=`inset(0 ${50*(1-p)}% 0 ${50*(1-p)}%)`;
+   else if(ty==='zoom'){e.transform=`scale(${1.35-.35*p})`;e.opacity=clamp(p*1.6);}}
   sc.up(l,t);});
- const cur=Math.floor((t-INTRO)/SD), vis=t>INTRO+.3&&t<INTRO+SHORT.length*SD+.2;
+ let cur=-1;for(let k=1;k<=SHORT.length;k++)if(t>=STARTS[k])cur=k-1;const vis=t>STARTS[1]+.3&&t<STARTS[SHORT.length+1]+.2;
  PR.style.opacity=vis?1:0;
  dots.forEach((d,i)=>{d.style.width=(i===cur?46:14)+'px';d.style.background=i===cur?'#fff':(i<cur?'rgba(255,255,255,.8)':'rgba(255,255,255,.4)');});
 }

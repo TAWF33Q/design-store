@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختصارات ويندوز</title>
+<style>
+@font-face{font-family:Cairo;src:url(fonts/cairo-arabic.woff2) format('woff2');font-weight:200 1000;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E;}
+@font-face{font-family:Cairo;src:url(fonts/cairo-latin.woff2) format('woff2');font-weight:200 1000;unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2212;}
+:root{--ink:#1F2937}
+html,body{margin:0;height:100%;background:#0B0B14;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;font-family:Cairo,sans-serif;direction:rtl;transform-origin:0 0;color:#fff;background:#7B2FF7}
+.scene{position:absolute;inset:0;overflow:hidden;display:none}
+.scene .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 2.2px,transparent 2.6px);background-size:44px 44px}
+.blob{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),rgba(255,255,255,0) 68%)}
+.ltr{direction:ltr;unicode-bidi:isolate}
+
+/* text column */
+.pill{position:absolute;right:120px;top:118px;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.45);padding:6px 30px;border-radius:999px;font-size:32px;font-weight:700}
+.title{position:absolute;right:120px;top:180px;width:780px;font-weight:900;line-height:1.15;white-space:nowrap;text-shadow:0 8px 0 rgba(0,0,0,.12)}
+.desc{position:absolute;right:120px;top:420px;width:760px;font-size:46px;font-weight:600;line-height:1.55}
+.keys{position:absolute;right:120px;top:680px;width:780px;display:flex;justify-content:flex-end;align-items:flex-start;direction:ltr}
+.key{position:relative;height:200px;flex:none}
+.cap{height:150px;border-radius:30px;background:linear-gradient(180deg,#FFFFFF,#ECEEF6);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:66px;letter-spacing:1px}
+.cap.big{font-size:92px;font-weight:900}
+.hint{position:absolute;top:182px;left:-20px;right:-20px;text-align:center;font-size:25px;font-weight:700;white-space:nowrap;direction:rtl}
+.plus{font-size:86px;font-weight:900;width:66px;text-align:center;line-height:150px;flex:none}
+
+/* demo panel */
+.panel{position:absolute;left:110px;top:170px;width:820px;height:740px;background:#fff;border-radius:40px;box-shadow:0 40px 90px rgba(0,0,0,.28);overflow:hidden;color:var(--ink)}
+.panel > *{position:absolute}
+.tb{left:0;right:0;top:0;height:64px;background:#F3F4F8;display:flex;align-items:center;justify-content:space-between;padding:0 26px;direction:ltr;box-sizing:border-box;border-bottom:2px solid #E5E7EB}
+.tb-l{display:flex;align-items:center;gap:14px;font-size:26px;font-weight:700;direction:rtl}
+.appdot{width:26px;height:26px;border-radius:8px}
+.photo{width:260px;height:190px;border-radius:20px;overflow:hidden;box-shadow:0 14px 26px rgba(0,0,0,.18)}
+.photo svg{width:100%;height:100%;display:block}
+.clip{width:140px;text-align:center}
+.clip-lbl{font-size:28px;font-weight:800;margin-top:6px;color:#4C1D95}
+.sel{border:5px dashed #3B82F6;border-radius:28px}
+.slot{width:260px;height:190px;border:5px dashed #CBD5E1;border-radius:20px;box-sizing:border-box}
+.zone{border:5px dashed #CBD5E1;border-radius:28px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;color:#94A3B8}
+.zone.ok{border-style:solid;border-color:#22C55E;background:#F0FDF4}
+.zone.ok span{opacity:0}
+.bars{display:flex;flex-direction:column;gap:22px}
+.bars i{display:block;height:20px;border-radius:10px;background:#E5E7EB}
+.capt{left:50%;bottom:36px;display:flex;align-items:center;gap:14px;padding:10px 34px 12px;border-radius:999px;font-size:34px;font-weight:800;white-space:nowrap;color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.capt.inv{background:#fff!important;color:var(--ink)}
+.tile{width:190px;height:200px;border-radius:26px;border:4px solid transparent;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.tile .tl{font-size:26px;font-weight:700}
+.tile .tchk{position:absolute;top:10px;left:10px}
+.savecard{background:#fff;border-radius:34px;box-shadow:0 24px 60px rgba(0,0,0,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+.savecard .ic{position:relative;width:170px;height:170px}
+.savecard .ic > *{position:absolute;left:0;top:0}
+.prog{width:300px;height:22px;border-radius:11px;background:#E5E7EB;overflow:hidden}
+.prog b{display:block;height:100%;background:#00B37E;border-radius:11px;width:0}
+.dirty{display:inline-block;width:16px;height:16px;border-radius:50%;background:#FF7A00;margin-right:6px}
+.screen{background:linear-gradient(135deg,#4361EE,#7B2FF7)}
+.win{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.win .wt{height:46px;display:flex;align-items:center;padding:0 18px;font-size:22px;font-weight:800;color:#fff;gap:10px}
+.win .wb{padding:22px}
+.win .wb i{display:block;height:16px;border-radius:8px;background:#E5E7EB;margin-bottom:16px}
+.switcher{background:rgba(15,23,42,.82);border-radius:30px}
+.thumb{position:absolute;top:30px;width:200px;height:150px;border-radius:14px;overflow:hidden;background:#fff}
+.thumb .th{height:30px}
+.thumb i{display:block;height:10px;border-radius:5px;background:#E5E7EB;margin:12px 14px 0}
+.tlabel{position:absolute;top:196px;width:200px;text-align:center;font-size:24px;font-weight:700;color:#fff}
+.frame{position:absolute;top:22px;width:216px;height:166px;border:6px solid #fff;border-radius:20px;box-sizing:border-box}
+.taskbar{left:0;right:0;bottom:0;height:74px;background:rgba(255,255,255,.88);display:flex;align-items:center;justify-content:center;gap:18px}
+.taskbar span{width:44px;height:44px;border-radius:12px}
+.dicon{width:130px;text-align:center;font-size:21px;font-weight:700;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+.snip{border:4px solid #fff;box-sizing:border-box}
+.snipbar{left:50%;top:0;background:#fff;border-radius:18px;height:64px;width:300px;display:flex;align-items:center;justify-content:center;gap:22px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.snipbar span{width:34px;height:34px;border-radius:9px;border:4px solid #64748B;box-sizing:border-box}
+.toast{right:24px;bottom:24px;width:430px;background:#1E293B;color:#fff;border-radius:22px;padding:18px;display:flex;gap:18px;align-items:center;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.toast .photo{width:110px;height:80px;border-radius:12px;flex:none;position:relative}
+.toast b{display:block;font-size:28px}
+.toast small{font-size:22px;opacity:.85}
+.lock{left:0;top:0;width:820px;height:740px;background:linear-gradient(160deg,#5E60CE,#F72585);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:6px}
+.lock .tm{font-size:150px;font-weight:800;line-height:1;direction:ltr}
+.lock .dt{font-size:36px;font-weight:600;margin-bottom:26px}
+
+/* intro / outro */
+.ctr{position:absolute;left:0;right:0;text-align:center}
+.card{position:absolute;width:300px;height:220px;background:#fff;border-radius:30px;box-shadow:0 22px 50px rgba(0,0,0,.22);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden}
+.card .k{font-size:44px;font-weight:900;direction:ltr}
+.card .w{font-size:40px;font-weight:800;white-space:nowrap}
+.card .k{white-space:nowrap}
+.card .strip{position:absolute;top:0;left:0;right:0;height:16px}
+#progress{position:absolute;left:0;right:0;bottom:38px;display:flex;justify-content:center;gap:12px;z-index:50}
+#progress i{display:block;height:14px;width:14px;border-radius:7px;background:rgba(255,255,255,.45)}
+
+/* preview controls (not shown when rendering) */
+#ui{position:fixed;left:0;right:0;bottom:0;padding:12px 16px;display:flex;gap:12px;align-items:center;background:rgba(0,0,0,.6);font-family:Cairo,sans-serif;color:#fff;direction:ltr}
+#ui button{font:inherit;font-weight:700;background:#F72585;color:#fff;border:0;border-radius:10px;padding:6px 18px;cursor:pointer}
+#ui input{flex:1}
+body.render #ui{display:none}
+</style>
+</head>
+<body>
+<div id="stage"><div id="progress"></div></div>
+<div id="ui"><button id="pp">Pause</button><input id="scrub" type="range" min="0" max="1000" value="0"><span id="tc">0.0s</span></div>
+
+<script>
+// ---------- helpers ----------
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const prog=(t,s,d)=>clamp((t-s)/d);
+const easeOut=p=>1-Math.pow(1-p,3);
+const easeInOut=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const backOut=p=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)};
+const lerp=(a,b,p)=>a+(b-a)*p;
+function tf(el,{x=0,y=0,s=1,r=0,o=1,pre=''}={}){if(!el)return;el.style.transform=`${pre} translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;el.style.opacity=o;}
+
+// ---------- icons ----------
+const PHOTO=`<svg viewBox="0 0 260 190" preserveAspectRatio="none"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DD3FC"/><stop offset="1" stop-color="#C4B5FD"/></linearGradient></defs><rect width="260" height="190" fill="url(#sky)"/><circle cx="190" cy="56" r="24" fill="#FDE047"/><path d="M0 190 L0 140 L70 80 L130 140 L165 112 L260 178 L260 190Z" fill="#22C55E"/><path d="M0 190 L0 160 L80 124 L150 170 L260 154 L260 190Z" fill="#15803D"/></svg>`;
+const CLIP=`<svg viewBox="0 0 140 180" width="140" height="180"><rect x="6" y="16" width="128" height="160" rx="18" fill="#8B5CF6"/><rect x="20" y="34" width="100" height="128" rx="9" fill="#fff"/><rect x="42" y="4" width="56" height="28" rx="10" fill="#4C1D95"/></svg>`;
+const SCISS=`<svg viewBox="0 0 100 100" width="120" height="120"><g stroke="#E63946" stroke-width="9" fill="none" stroke-linecap="round"><circle cx="25" cy="76" r="14"/><circle cx="75" cy="76" r="14"/><line x1="34" y1="64" x2="80" y2="8"/><line x1="66" y1="64" x2="20" y2="8"/></g></svg>`;
+const UNDO=c=>`<svg viewBox="0 0 100 100" width="170" height="170"><circle cx="50" cy="50" r="48" fill="${c}"/><path d="M34 36 A24 24 0 1 1 28 62" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M22 26 L35 37 L22 48" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const CHECK=(c,s=30)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const CHECKF=(c,s=40)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}"><circle cx="12" cy="12" r="12" fill="${c}"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const WARN=`<svg viewBox="0 0 24 24" width="30" height="30"><circle cx="12" cy="12" r="12" fill="#fff"/><rect x="10.5" y="5" width="3" height="9" rx="1.5" fill="#E63946"/><circle cx="12" cy="18" r="1.8" fill="#E63946"/></svg>`;
+const WIN=(s=62)=>`<svg viewBox="0 0 20 20" width="${s}" height="${s}"><rect x="0" y="0" width="9.3" height="9.3" rx="1" fill="currentColor"/><rect x="10.7" y="0" width="9.3" height="9.3" rx="1" fill="currentColor"/><rect x="0" y="10.7" width="9.3" height="9.3" rx="1" fill="currentColor"/><rect x="10.7" y="10.7" width="9.3" height="9.3" rx="1" fill="currentColor"/></svg>`;
+const FLOPPY=`<svg viewBox="0 0 100 100" width="170" height="170"><path d="M12 8h62l18 18v62a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" fill="#00B37E"/><rect x="24" y="8" width="44" height="28" rx="3" fill="#E6FFF5"/><rect x="54" y="13" width="9" height="18" rx="2" fill="#00B37E"/><rect x="20" y="52" width="60" height="40" rx="4" fill="#fff"/><rect x="28" y="62" width="44" height="5" rx="2.5" fill="#B7EBD9"/><rect x="28" y="74" width="30" height="5" rx="2.5" fill="#B7EBD9"/></svg>`;
+const FILE=c=>`<svg viewBox="0 0 90 110" width="90" height="110"><path d="M8 4h50l28 28v70a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z" fill="${c}"/><path d="M58 4v24a4 4 0 0 0 4 4h24" fill="rgba(255,255,255,.55)"/><rect x="18" y="56" width="52" height="7" rx="3.5" fill="rgba(255,255,255,.85)"/><rect x="18" y="72" width="38" height="7" rx="3.5" fill="rgba(255,255,255,.85)"/></svg>`;
+const FOLDER=`<svg viewBox="0 0 100 80" width="78" height="62"><path d="M4 12a6 6 0 0 1 6-6h26l10 10h44a6 6 0 0 1 6 6v48a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="#FBBF24"/><rect x="4" y="24" width="92" height="52" rx="6" fill="#FCD34D"/></svg>`;
+const BIN=`<svg viewBox="0 0 80 90" width="58" height="66"><rect x="10" y="20" width="60" height="66" rx="8" fill="#E0F2FE"/><rect x="4" y="10" width="72" height="12" rx="6" fill="#BAE6FD"/><rect x="28" y="2" width="24" height="10" rx="4" fill="#BAE6FD"/><rect x="24" y="32" width="6" height="44" rx="3" fill="#7DD3FC"/><rect x="50" y="32" width="6" height="44" rx="3" fill="#7DD3FC"/></svg>`;
+const LOCK=`<svg viewBox="0 0 100 124" width="120" height="149"><g class="shackle"><path d="M28 60 V38 a22 22 0 0 1 44 0 V60" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/></g><rect x="12" y="56" width="76" height="62" rx="14" fill="#fff"/><circle cx="50" cy="82" r="8" fill="#B5179E"/><rect x="46" y="84" width="8" height="18" rx="4" fill="#B5179E"/></svg>`;
+const ctrl=()=>`<svg viewBox="0 0 66 20" width="66" height="20"><rect x="2" y="9" width="14" height="3" rx="1.5" fill="#6B7280"/><rect x="26" y="3" width="13" height="13" rx="2" fill="none" stroke="#6B7280" stroke-width="2.5"/><path d="M51 4l11 11M62 4L51 15" stroke="#6B7280" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+const titlebar=(title,c)=>`<div class="tb"><div class="tb-l"><span class="appdot" style="background:${c}"></span><span>${title}</span></div>${ctrl()}</div>`;
+const caption=(text,bg,icon,cls='',extra='')=>`<div class="capt ${cls}" style="background:${bg};${extra}">${icon}<span>${text}</span></div>`;
+const bars=(ws)=>`<div class="bars" style="width:100%">${ws.map(w=>`<i style="width:${w}%"></i>`).join('')}</div>`;
+const winBox=(title,c,ws=[90,70,80,50])=>`<div class="wt" style="background:${c}">${title}</div><div class="wb">${ws.map(w=>`<i style="width:${w}%"></i>`).join('')}</div>`;
+
+// ---------- content ----------
+// p: list of [down, up] press times (seconds into the scene)
+const H_HOLD='اضغط باستمرار', H_THEN='ثم اضغط';
+const SHORT=[
+ {id:'copy', keys:[['Ctrl',H_HOLD],['C',H_THEN]], title:'نسخ', ts:170, c:'#F72585', d:'#A0105A',
+  desc:'حدّد أي شيء: نص أو صورة أو ملف، وخذ منه نسخة. <b>الأصل يبقى في مكانه.</b>'},
+ {id:'paste', keys:[['Ctrl',H_HOLD],['V',H_THEN]], title:'لصق', ts:170, c:'#FF7A00', d:'#B34F00',
+  desc:'ضع ما نسخته أو قصصته في المكان الذي تريده.'},
+ {id:'cut', keys:[['Ctrl',H_HOLD],['X',H_THEN]], title:'قص', ts:170, c:'#E63946', d:'#9B1B26',
+  desc:'ينقل الشيء من مكانه، ثم تلصقه في مكان جديد بـ <span class="ltr">Ctrl + V</span>'},
+ {id:'undo', keys:[['Ctrl',H_HOLD],['Z',H_THEN]], title:'تراجع', ts:170, c:'#7B2FF7', d:'#4A12A8',
+  desc:'أخطأت؟ لا تقلق! يلغي آخر خطوة قمت بها ويرجعك للخلف.'},
+ {id:'selall', keys:[['Ctrl',H_HOLD],['A',H_THEN]], title:'تحديد الكل', ts:140, c:'#0091FF', d:'#005BA8',
+  desc:'يحدد كل النص أو كل الملفات في النافذة مرة واحدة.'},
+ {id:'save', keys:[['Ctrl',H_HOLD],['S',H_THEN]], title:'حفظ', ts:170, c:'#00B37E', d:'#00704F',
+  desc:'يحفظ عملك فورًا حتى لا يضيع. عوّد نفسك عليه!'},
+ {id:'alttab', keys:[['Alt',H_HOLD],['Tab','اضغط أكثر من مرة']], title:'التنقل بين النوافذ', ts:104, c:'#00A6A6', d:'#006B6B',
+  desc:'استمر بالضغط على <span class="ltr">Alt</span> واضغط <span class="ltr">Tab</span> حتى تصل للنافذة التي تريدها.',
+  p:[[[1.5,4.0]],[[1.95,2.25],[2.75,3.05]]]},
+ {id:'wind', keys:[['Win',H_HOLD],['D',H_THEN]], title:'إظهار سطح المكتب', ts:104, c:'#4361EE', d:'#2238A8',
+  desc:'يخفي كل النوافذ ويظهر سطح المكتب. اضغطه مرة ثانية لترجع النوافذ.'},
+ {id:'snip', keys:[['Win',H_HOLD],['Shift','باستمرار'],['S',H_THEN]], title:'لقطة شاشة', ts:140, c:'#D62AD0', d:'#8A1286',
+  desc:'حدّد أي جزء من الشاشة بالماوس، فيتم تصويره ونسخه فورًا.'},
+ {id:'lock', keys:[['Win',H_HOLD],['L',H_THEN]], title:'قفل الجهاز', ts:140, c:'#B5179E', d:'#700C61',
+  desc:'ستبتعد عن الجهاز؟ اقفله في ثانية لحماية ملفاتك وخصوصيتك.'},
+];
+const KW={Ctrl:250,Alt:230,Tab:230,Shift:260,Win:200};
+const kw=l=>KW[l]||170;
+
+// ---------- timeline ----------
+const INTRO=4.4, SD=5.8, OUTRO=6.6, WIPE=0.7;
+const TOTAL=INTRO+SHORT.length*SD+OUTRO;
+const stage=document.getElementById('stage');
+const SC=[]; const EVENTS=[];
+
+function makeScene(bg){const el=document.createElement('div');el.className='scene';el.style.background=bg;
+  el.innerHTML=`<div class="dots"></div><div class="blob" style="width:900px;height:900px;left:-250px;top:-300px"></div><div class="blob" style="width:700px;height:700px;right:-200px;bottom:-260px"></div><div class="blob" style="width:420px;height:420px;left:45%;top:60%"></div>`;
+  stage.insertBefore(el,document.getElementById('progress'));return el;}
+function blobs(el,t){el.querySelectorAll('.blob').forEach((b,i)=>{tf(b,{x:Math.sin(t*.45+i*2)*50,y:Math.cos(t*.38+i)*40,o:1});});}
+
+// keycap press state
+function setKey(k,a,d,c){
+  const cap=k.querySelector('.cap');
+  cap.style.transform=`translateY(${16*a}px)`;
+  cap.style.boxShadow=`0 ${20-16*a}px 0 ${d}, 0 ${30-18*a}px ${34-16*a}px rgba(0,0,0,.28), 0 0 0 ${10*a}px rgba(255,255,255,.55)`;
+  cap.style.color=a>.5?c:'#1F2937';
+}
+function pressAmt(l,list){let a=0;for(const [dn,up] of list){if(l>=dn&&l<up+.12){a=Math.max(a,l<up?clamp((l-dn)/.07):1-clamp((l-up)/.12));}}return a;}
+function keysHTML(keys,big=true){return keys.map(([l,h],i)=>(i?'<div class="plus">+</div>':'')+`<div class="key" style="width:${kw(l)}px"><div class="cap ${l.length===1?'big':''}">${l==='Win'?WIN():l}</div>${h?`<div class="hint">${h}</div>`:''}</div>`).join('');}
+
+// ---------- demos ----------
+const DEMOS={
+copy:{html:s=>`${titlebar('صوري','#F72585')}
+  <div class="sel" style="left:76px;top:236px;width:288px;height:218px"></div>
+  <div class="photo orig" style="left:90px;top:250px">${PHOTO}</div>
+  <div class="clip" style="left:560px;top:240px">${CLIP}<div class="clip-lbl">الحافظة</div></div>
+  <div class="photo ghost" style="left:90px;top:250px">${PHOTO}</div>
+  ${caption('الأصل باقي في مكانه',s.c,CHECK(s.c))}`,
+ up(q,l,T,s){tf(q('.sel'),{s:1.06-.06*prog(l,1.0,.3),o:prog(l,1.0,.3)});
+  const p=easeInOut(prog(l,T+.05,.9));
+  tf(q('.ghost'),{x:410*p,y:-7*p-150*Math.sin(Math.PI*p),s:1-.62*p,r:10*Math.sin(Math.PI*p),o:l>T?1:0});
+  tf(q('.clip'),{s:1+.12*Math.sin(Math.PI*prog(l,T+.85,.3))});
+  const c=easeOut(prog(l,T+1.05,.4));tf(q('.capt'),{pre:'translateX(-50%)',y:40*(1-c),o:c});}},
+paste:{html:s=>`${titlebar('مستند جديد','#FF7A00')}
+  <div class="clip" style="left:80px;top:250px">${CLIP}<div class="clip-lbl">الحافظة</div></div>
+  <div class="zone" style="left:360px;top:170px;width:400px;height:330px"><span>مكان جديد</span></div>
+  <div class="photo fly" style="left:430px;top:240px">${PHOTO}</div>
+  ${caption('تم اللصق في المكان الجديد',s.c,CHECK(s.c))}`,
+ up(q,l,T,s){const p=easeInOut(prog(l,T+.05,.85));
+  tf(q('.fly'),{x:-410*(1-p),y:13*(1-p)-140*Math.sin(Math.PI*p),s:.38+.62*backOut(p),o:1});
+  q('.zone').classList.toggle('ok',l>T+.8);
+  tf(q('.clip'),{s:1+.1*Math.sin(Math.PI*prog(l,T,.25))});
+  const c=easeOut(prog(l,T+1.05,.4));tf(q('.capt'),{pre:'translateX(-50%)',y:40*(1-c),o:c});}},
+cut:{html:s=>`${titlebar('صوري','#E63946')}
+  <div class="slot" style="left:90px;top:250px"></div>
+  <div class="photo cutp" style="left:90px;top:250px">${PHOTO}</div>
+  <div class="sciss" style="left:300px;top:186px">${SCISS}</div>
+  <div class="clip" style="left:560px;top:240px">${CLIP}<div class="clip-lbl">الحافظة</div></div>
+  ${caption('انتقل من مكانه إلى الحافظة',s.c,CHECK(s.c))}`,
+ up(q,l,T,s){const a=backOut(prog(l,1.0,.35)),m=easeInOut(prog(l,T,.45));
+  tf(q('.sciss'),{x:-240*m,s:a*(1-prog(l,T+.5,.2)),r:-90+(l>T&&l<T+.45?Math.sin(l*45)*14:0),o:a>0?1:0});
+  const p=easeInOut(prog(l,T+.45,.9));
+  tf(q('.cutp'),{x:410*p,y:-7*p-150*Math.sin(Math.PI*p),s:1-.62*p,r:10*Math.sin(Math.PI*p)});
+  tf(q('.slot'),{o:prog(l,T+.45,.3)});
+  tf(q('.clip'),{s:1+.12*Math.sin(Math.PI*prog(l,T+1.3,.3))});
+  const c=easeOut(prog(l,T+1.45,.4));tf(q('.capt'),{pre:'translateX(-50%)',y:40*(1-c),o:c});}},
+undo:{html:s=>`${titlebar('رسالة','#7B2FF7')}
+  <div style="left:80px;top:110px;width:660px">${bars([100,86,62])}</div>
+  <div class="photo u" style="left:280px;top:310px">${PHOTO}</div>
+  <div class="uic" style="left:325px;top:320px">${UNDO(s.c)}</div>
+  ${caption('أوبس! حُذفت بالخطأ','#E63946',WARN,'ca')}
+  ${caption('عادت كما كانت!',s.c,CHECK(s.c),'cb')}`,
+ up(q,l,T,s){const del=easeInOut(prog(l,.9,.35)),back=backOut(prog(l,T+.45,.5));
+  const sc=l<T+.45?1-del:back;tf(q('.u'),{s:Math.max(sc,0),r:l<T+.45?18*del:0,o:sc>.02?1:0});
+  const a=prog(l,T,.8);tf(q('.uic'),{r:-360*easeOut(a),s:.6+.4*Math.sin(Math.PI*a),o:Math.sin(Math.PI*a)});
+  const ca=easeOut(prog(l,1.15,.3))*(1-prog(l,T,.2));tf(q('.ca'),{pre:'translateX(-50%)',y:40*(1-ca),o:ca});
+  const cb=easeOut(prog(l,T+.85,.4));tf(q('.cb'),{pre:'translateX(-50%)',y:40*(1-cb),o:cb});}},
+selall:{html:s=>{const L=[['صورة','#EC4899'],['أغنية','#8B5CF6'],['فيديو','#EF4444'],['تقرير','#3B82F6'],['جدول','#10B981'],['ملاحظات','#F59E0B']];
+  return `${titlebar('المستندات','#0091FF')}`+L.map(([n,c],i)=>`<div class="tile t${i}" style="left:${545-(i%3)*230}px;top:${110+Math.floor(i/3)*230}px">${FILE(c)}<div class="tl">${n}</div><div class="tchk">${CHECKF('#0091FF',38)}</div></div>`).join('')+caption('تم تحديد كل العناصر',s.c,CHECK(s.c));},
+ up(q,l,T,s){for(let i=0;i<6;i++){const a=prog(l,T+.05+i*.09,.18),t=q('.t'+i);
+   t.style.background=`rgba(0,145,255,${.14*a})`;t.style.borderColor=`rgba(0,145,255,${a})`;tf(t.querySelector('.tchk'),{s:backOut(a),o:a>0?1:0});}
+  const c=easeOut(prog(l,T+.8,.4));tf(q('.capt'),{pre:'translateX(-50%)',y:40*(1-c),o:c});}},
+save:{html:s=>`${titlebar('تقرير<span class="dirty"></span>','#00B37E')}
+  <div style="left:80px;top:110px;width:660px">${bars([100,92,96,70,88,54,80])}</div>
+  <div class="savecard" style="left:210px;top:160px;width:400px;height:360px"><div class="ic"><div class="fl">${FLOPPY}</div><div class="ok">${CHECKF('#00B37E',170)}</div></div><div class="prog"><b></b></div></div>
+  ${caption('تم الحفظ بنجاح',s.c,CHECK(s.c))}`,
+ up(q,l,T,s){tf(q('.savecard'),{s:.6+.4*backOut(prog(l,T,.4)),o:prog(l,T,.15)});
+  q('.prog b').style.width=(100*easeInOut(prog(l,T+.25,.8)))+'%';
+  const k=prog(l,T+1.1,.3);tf(q('.fl'),{s:1-.4*k,o:1-k});tf(q('.ok'),{s:backOut(k),o:k>0?1:0});
+  q('.dirty').style.opacity=1-prog(l,T+1.1,.2);
+  const c=easeOut(prog(l,T+1.3,.4));tf(q('.capt'),{pre:'translateX(-50%)',y:40*(1-c),o:c});}},
+alttab:{html:s=>{const A=[['المتصفح','#3B82F6'],['الملاحظات','#F59E0B'],['الصور','#EC4899']];
+  return `<div class="screen" style="left:0;top:0;width:820px;height:740px"></div>`+
+  A.map(([n,c],i)=>`<div class="win big b${i}" style="left:40px;top:40px;width:740px;height:560px">${winBox(n,c,[94,80,88,60,74,90,50])}</div>`).join('')+
+  `<div class="switcher" style="left:50px;top:200px;width:720px;height:270px">`+
+  A.map(([n,c],i)=>`<div class="thumb" style="left:${490-i*230}px"><div class="th" style="background:${c}"></div><i style="width:80%"></i><i style="width:60%"></i><i style="width:70%"></i></div><div class="tlabel" style="left:${490-i*230}px">${n}</div>`).join('')+
+  `<div class="frame"></div></div>`+caption('وصلت للنافذة التي اخترتها','#fff',CHECKF(s.c,30),'inv');},
+ up(q,l,T,s){const o=easeOut(prog(l,T,.15))*(1-prog(l,4.0,.2));tf(q('.switcher'),{s:.92+.08*o,o});
+  const pos=1+easeOut(prog(l,2.75,.15));q('.frame').style.left=(490-pos*230-8)+'px';
+  const w=easeOut(prog(l,4.0,.3));tf(q('.b0'),{o:l<4.0?1:1-w});tf(q('.b1'),{o:0});tf(q('.b2'),{s:.9+.1*w,o:w});
+  const c=easeOut(prog(l,4.2,.4));tf(q('.capt'),{pre:'translateX(-50%)',y:40*(1-c),o:c});}},
+wind:{html:s=>`<div class="screen" style="left:0;top:0;width:820px;height:740px"></div>
+  <div class="dicon di0" style="right:30px;top:30px">${FOLDER}<div>مجلد</div></div>
+  <div class="dicon di1" style="right:30px;top:175px">${BIN}<div>سلة المحذوفات</div></div>
+  <div class="dicon di2" style="right:30px;top:345px">${FILE('#38BDF8').replace('width="90" height="110"','width="54" height="66"')}<div>ملف</div></div>
+  <div class="win w1" style="left:50px;top:70px;width:500px;height:370px">${winBox('المتصفح','#3B82F6')}</div>
+  <div class="win w2" style="left:200px;top:220px;width:470px;height:340px">${winBox('الملاحظات','#F59E0B')}</div>
+  <div class="taskbar"><span style="background:#fff;color:#0078D4;display:flex;align-items:center;justify-content:center">${WIN(30)}</span><span style="background:#3B82F6"></span><span style="background:#F59E0B"></span><span style="background:#EC4899"></span></div>
+  ${caption('ظهر سطح المكتب','#fff',CHECKF(s.c,30),'inv','bottom:110px')}`,
+ up(q,l,T,s){[[q('.w1'),300,255],[q('.w2'),435,390]].forEach(([w,cx,cy],j)=>{const a=easeInOut(prog(l,T+j*.08,.55));
+   tf(w,{x:(410-cx)*a,y:(703-cy)*a,s:1-.92*a,o:1-prog(l,T+j*.08+.35,.2)});});
+  const pu=Math.sin(Math.PI*prog(l,T+.6,.4));for(let i=0;i<3;i++)tf(q('.di'+i),{s:1+.14*pu});
+  const c=easeOut(prog(l,T+.75,.4));tf(q('.capt'),{pre:'translateX(-50%)',y:40*(1-c),o:c});}},
+snip:{html:s=>`${titlebar('صفحة ويب','#D62AD0')}
+  <div style="left:80px;top:104px;width:660px">${bars([100,70])}</div>
+  <div class="photo" style="left:280px;top:245px">${PHOTO}</div>
+  <div style="left:80px;top:520px;width:660px">${bars([90,100,66])}</div>
+  <div class="snip" style="left:200px;top:190px;width:0;height:0"></div>
+  <div class="snipbar"><span></span><span style="border-radius:50%"></span><span style="border-style:dashed"></span><span></span></div>
+  <div class="cross" style="left:0;top:0;width:60px;height:60px"><svg viewBox="0 0 60 60" width="60" height="60"><path d="M30 4v52M4 30h52" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></div>
+  <div class="toast"><div class="photo">${PHOTO}</div><div><b>تم نسخ اللقطة</b><small>الصقها في أي مكان بـ <span class="ltr">Ctrl + V</span></small></div></div>`,
+ up(q,l,T,s){const out=prog(l,T+1.55,.3),dim=prog(l,T,.25)*.6*(1-out);
+  const d=easeInOut(prog(l,T+.4,.8)),w=420*d,h=300*d,r=q('.snip');
+  r.style.width=w+'px';r.style.height=h+'px';
+  const fl=Math.sin(Math.PI*prog(l,T+1.25,.25));
+  r.style.boxShadow=`0 0 0 3000px rgba(15,23,42,${dim})`;r.style.borderColor=`rgba(255,255,255,${d>.01?1-out:0})`;r.style.background=`rgba(255,255,255,${.6*fl})`;
+  tf(q('.snipbar'),{pre:'translateX(-50%)',y:-80+104*easeOut(prog(l,T,.3)),o:1-out});
+  tf(q('.cross'),{x:200+w-30,y:190+h-30,o:prog(l,T+.3,.1)*(1-prog(l,T+1.3,.1))});
+  const tt=easeOut(prog(l,T+1.65,.45));tf(q('.toast'),{x:480*(1-tt),o:tt>0?1:0});}},
+lock:{html:s=>`<div class="screen" style="left:0;top:0;width:820px;height:740px;background:linear-gradient(135deg,#00A6A6,#4361EE)"></div>
+  <div class="win" style="left:50px;top:60px;width:480px;height:360px">${winBox('المتصفح','#3B82F6')}</div>
+  <div class="win" style="left:260px;top:230px;width:480px;height:340px">${winBox('ملفاتي','#10B981')}</div>
+  <div class="taskbar"><span style="background:#fff;color:#0078D4;display:flex;align-items:center;justify-content:center">${WIN(30)}</span><span style="background:#3B82F6"></span><span style="background:#10B981"></span></div>
+  <div class="lock"><div class="pl">${LOCK}</div><div class="tm">10:30</div><div class="dt">الاثنين، 16 نوفمبر</div></div>
+  ${caption('تم قفل الجهاز بأمان','#fff',CHECKF(s.c,30),'inv')}`,
+ up(q,l,T,s){tf(q('.lock'),{y:-760*(1-easeOut(prog(l,T,.6)))});
+  const k=easeOut(prog(l,T+.75,.2));q('.shackle').style.transform=`translateY(${-16*(1-k)}px)`;
+  tf(q('.pl'),{s:1+.12*Math.sin(Math.PI*prog(l,T+.8,.3))});
+  const c=easeOut(prog(l,T+1.1,.4));tf(q('.capt'),{pre:'translateX(-50%)',y:40*(1-c),o:c});}},
+};
+
+// ---------- intro ----------
+(function(){const el=makeScene('linear-gradient(135deg,#7B2FF7 0%,#F72585 100%)');
+ const FK=[['Ctrl',250,210,-12],['C',600,150,8],['V',1330,150,-6],['Alt',1680,240,10],['Z',190,560,6],['Tab',1730,580,-8],['A',330,880,-10],['S',760,920,12],['Win',1180,910,-6],['Shift',1570,870,8]];
+ el.insertAdjacentHTML('beforeend',FK.map(([k,x,y,r],i)=>`<div class="key fk fk${i}" style="position:absolute;left:${x-kw(k)/2}px;top:${y-75}px;width:${kw(k)}px;height:150px"><div class="cap ${k.length===1?'big':''}">${k==='Win'?WIN():k}</div></div>`).join('')+
+ `<div class="ctr badge" style="top:300px"><span style="background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.5);padding:8px 34px;border-radius:999px;font-size:36px;font-weight:700">دليل المبتدئين</span></div>
+  <div class="ctr ttl" style="top:370px;font-size:180px;font-weight:900;line-height:1.2;text-shadow:0 10px 0 rgba(0,0,0,.14)">اختصارات ويندوز</div>
+  <div class="ctr sub" style="top:610px;font-size:54px;font-weight:700">أهم 10 اختصارات تسهّل عليك استخدام الكمبيوتر</div>`);
+ el.querySelectorAll('.fk').forEach(k=>setKey(k,0,'#4C1D95','#7B2FF7'));
+ SC.push({el,start:0,up(l,t){blobs(el,t);
+  FK.forEach(([k,x,y,r],i)=>{const a=backOut(prog(l,.15+i*.07,.5));tf(el.querySelector('.fk'+i),{y:Math.sin(t*1.6+i*1.3)*12,s:.72*a,r:r+Math.sin(t*1.1+i)*3,o:a>0?1:0});
+   setKey(el.querySelector('.fk'+i),pressAmt(l,[[1.6+i*.12,1.75+i*.12]]),'#4C1D95','#7B2FF7');});
+  const b=easeOut(prog(l,.3,.5));tf(el.querySelector('.badge'),{y:30*(1-b),o:b});
+  const a=backOut(prog(l,.45,.6));tf(el.querySelector('.ttl'),{s:.7+.3*a,o:prog(l,.45,.25)});
+  const c=easeOut(prog(l,.9,.5));tf(el.querySelector('.sub'),{y:40*(1-c),o:c});}});
+ for(let i=0;i<10;i++)EVENTS.push({t:1.6+i*.12,type:'key'});
+})();
+
+// ---------- shortcut scenes ----------
+SHORT.forEach((s,idx)=>{
+ const el=makeScene(`linear-gradient(135deg,${s.c} 0%,${s.d} 130%)`);
+ el.insertAdjacentHTML('beforeend',`<div class="pill">اختصار ${idx+1} من ${SHORT.length}</div>
+  <div class="title" style="font-size:${s.ts}px">${s.title}</div>
+  <div class="desc">${s.desc}</div>
+  <div class="keys">${keysHTML(s.keys)}</div>
+  <div class="panel">${DEMOS[s.id].html(s)}</div>`);
+ const keys=[...el.querySelectorAll('.key')];
+ const n=s.keys.length;
+ const P=s.p||s.keys.map((_,i)=>i<n-1?[[1.5+i*.4,4.0]]:[[1.5+i*.4,1.5+i*.4+.3]]);
+ const T=P[n-1][0][0];
+ const start=INTRO+idx*SD;
+ P.forEach(list=>list.forEach(([dn])=>EVENTS.push({t:start+dn,type:'key'})));
+ EVENTS.push({t:start,type:'whoosh'});
+ const q=sel=>el.querySelector(sel);
+ SC.push({el,start,up(l,t){blobs(el,t);
+  const pi=easeOut(prog(l,.25,.4));tf(q('.pill'),{y:-30*(1-pi),o:pi});
+  const ti=backOut(prog(l,.35,.55));tf(q('.title'),{y:70*(1-ti),o:prog(l,.35,.25)});
+  const di=easeOut(prog(l,.6,.5));tf(q('.desc'),{y:40*(1-di),o:di});
+  const pa=prog(l,.3,.6);tf(q('.panel'),{s:.82+.18*backOut(pa),r:-4*(1-easeOut(pa)),o:prog(l,.3,.25)});
+  keys.forEach((k,i)=>{const a=backOut(prog(l,.75+i*.12,.45));tf(k,{s:a,o:a>0?1:0});setKey(k,pressAmt(l,P[i]),s.d,s.c);
+   const h=k.querySelector('.hint');if(h)tf(h,{y:16*(1-easeOut(prog(l,1.15+i*.1,.3))),o:prog(l,1.15+i*.1,.3)});});
+  el.querySelectorAll('.plus').forEach((p,i)=>{const a=backOut(prog(l,.8+i*.12,.4));tf(p,{s:a,o:a>0?1:0});});
+  DEMOS[s.id].up(q,l,T,s);}});
+});
+
+// ---------- outro ----------
+(function(){const el=makeScene('linear-gradient(135deg,#FF7A00 0%,#F72585 60%,#7B2FF7 120%)');
+ const start=INTRO+SHORT.length*SD;
+ el.insertAdjacentHTML('beforeend',`<div class="ctr ot" style="top:110px;font-size:110px;font-weight:900;text-shadow:0 8px 0 rgba(0,0,0,.14)">احفظها وجرّبها بنفسك!</div>`+
+  SHORT.map((s,i)=>{const col=i%5,row=Math.floor(i/5);return `<div class="card c${i}" style="right:${138+col*336}px;top:${330+row*256}px"><div class="strip" style="background:${s.c}"></div><div class="k" style="color:${s.c}">${s.keys.map(k=>k[0]).join(' + ')}</div><div class="w">${s.title}</div></div>`}).join('')+
+  `<div class="ctr ob" style="top:880px;font-size:54px;font-weight:800">كلما تدرّبت أكثر، صرت أسرع</div>`);
+ EVENTS.push({t:start,type:'whoosh'});
+ SC.push({el,start,up(l,t){blobs(el,t);const q=s=>el.querySelector(s);
+  const a=backOut(prog(l,.35,.55));tf(q('.ot'),{y:60*(1-a),o:prog(l,.35,.25)});
+  for(let i=0;i<10;i++){const c=backOut(prog(l,.7+i*.09,.45));tf(q('.c'+i),{y:Math.sin(t*1.4+i)*4*prog(l,2,.5),s:c,o:c>0?1:0});}
+  const b=easeOut(prog(l,1.9,.5));tf(q('.ob'),{y:30*(1-b),o:b});}});
+})();
+
+// progress dots
+const PR=document.getElementById('progress');PR.innerHTML=SHORT.map(()=>'<i></i>').join('');
+const dots=[...PR.children];
+
+function render(t){
+ SC.forEach((sc,i)=>{const l=t-sc.start,next=SC[i+1];
+  if(l<0||(next&&t>next.start+WIPE)){sc.el.style.display='none';return;}
+  sc.el.style.display='block';
+  if(i>0&&l<WIPE){sc.el.style.clipPath=`circle(${easeInOut(l/WIPE)*1800}px at 74% 74%)`;}else sc.el.style.clipPath='none';
+  sc.up(l,t);});
+ const cur=Math.floor((t-INTRO)/SD), vis=t>INTRO+.3&&t<INTRO+SHORT.length*SD+.2;
+ PR.style.opacity=vis?1:0;
+ dots.forEach((d,i)=>{d.style.width=(i===cur?46:14)+'px';d.style.background=i===cur?'#fff':(i<cur?'rgba(255,255,255,.8)':'rgba(255,255,255,.4)');});
+}
+function fitText(el,max){let fs=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>max&&fs>20){fs-=2;el.style.fontSize=fs+'px';}}
+window.READY=false;
+document.fonts.ready.then(()=>{SC.forEach(sc=>sc.el.style.display='block');
+ stage.querySelectorAll('.title').forEach(e=>fitText(e,780));
+ stage.querySelectorAll('.card .w,.card .k').forEach(e=>fitText(e,260));
+ render(0);window.READY=true;});
+window.render=render;window.TOTAL=TOTAL;window.EVENTS=EVENTS.sort((a,b)=>a.t-b.t);
+
+// ---------- preview player ----------
+const isRender=new URLSearchParams(location.search).has('render');
+if(isRender){document.body.classList.add('render');render(0);}
+else{
+ const fit=()=>{const s=Math.min(innerWidth/1920,(innerHeight-56)/1080);stage.style.transform=`scale(${s})`;stage.style.left=(innerWidth-1920*s)/2+'px';stage.style.top=Math.max(0,(innerHeight-56-1080*s)/2)+'px';};
+ addEventListener('resize',fit);fit();
+ let t0=performance.now(),off=0,playing=true;const pp=document.getElementById('pp'),sc=document.getElementById('scrub'),tc=document.getElementById('tc');
+ const now=()=>playing?((performance.now()-t0)/1000+off)%TOTAL:off;
+ pp.onclick=()=>{if(playing){off=now();playing=false;pp.textContent='Play';}else{t0=performance.now();playing=true;pp.textContent='Pause';}};
+ sc.oninput=()=>{off=sc.value/1000*TOTAL;t0=performance.now();render(off);};
+ (function loop(){const t=now();render(t);sc.value=t/TOTAL*1000;tc.textContent=t.toFixed(1)+'s';requestAnimationFrame(loop);})();
+}
+</script>
+</body>
+</html>

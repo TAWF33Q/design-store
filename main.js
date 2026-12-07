@@ -16,9 +16,9 @@
     root.lang = l;
     root.dir = l === 'ar' ? 'rtl' : 'ltr';
     document.title = TITLES[l];
-    var msg = encodeURIComponent(WA_TEXT[l]);
     document.querySelectorAll('a.wa-link').forEach(function (a) {
-      a.href = 'https://wa.me/218922925816?text=' + msg;
+      var text = a.getAttribute('data-wa-' + l) || WA_TEXT[l];
+      a.href = 'https://wa.me/218922925816?text=' + encodeURIComponent(text);
     });
   }
   applyLang(root.lang === 'en' ? 'en' : 'ar');

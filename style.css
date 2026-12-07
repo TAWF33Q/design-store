@@ -192,7 +192,7 @@ html[lang="ar"] .kicker { font-family: var(--font); font-weight: 700; font-size:
 
 /* services */
 .services { background: var(--paper); }
-.service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .service { background: var(--card); padding: 34px 28px 30px; display: flex; flex-direction: column; gap: 12px; transition: background .3s var(--ease); }
 .service:hover { background: #FBFAF7; }
 .service .icon { width: 44px; height: 44px; fill: none; stroke: var(--slate); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 10px; transition: stroke .3s; }

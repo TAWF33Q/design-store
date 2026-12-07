@@ -2,74 +2,471 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Design Store</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DesignStore · من الفكرة إلى التطبيق — برامج وأنظمة ومواقع</title>
+  <meta name="description" content="DesignStore — استوديو ليبي لتصميم وبرمجة برامج ويندوز وأنظمة الإدارة ومواقع المؤسسات بواجهات عربية متقنة. من الفكرة إلى التطبيق.">
+  <meta name="author" content="TAWFEEQ · DesignStore">
+  <meta name="theme-color" content="#1F2533">
+  <link rel="canonical" href="https://tawf33q.github.io/design-store/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DesignStore">
+  <meta property="og:title" content="DesignStore · من الفكرة إلى التطبيق">
+  <meta property="og:description" content="برامج ويندوز، أنظمة إدارة، ومواقع مؤسسات — بواجهات عربية متقنة. From idea to app.">
+  <meta property="og:url" content="https://tawf33q.github.io/design-store/">
+  <meta property="og:image" content="https://tawf33q.github.io/design-store/assets/brand/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ar_LY">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "DesignStore",
+    "slogan": "من الفكرة إلى التطبيق",
+    "url": "https://tawf33q.github.io/design-store/",
+    "logo": "https://tawf33q.github.io/design-store/assets/brand/icon-512.png",
+    "founder": { "@type": "Person", "name": "TAWFEEQ" },
+    "areaServed": "LY",
+    "telephone": "+218922925816",
+    "sameAs": ["https://github.com/TAWF33Q", "https://t.me/TAWF33Q"]
+  }
+  </script>
+  <script>
+    // pick language before paint: ?lang= → saved choice → Arabic
+    (function () {
+      var q = new URLSearchParams(location.search).get('lang');
+      var l = q || localStorage.getItem('ds-lang') || 'ar';
+      if (l !== 'en') l = 'ar';
+      document.documentElement.classList.add('js');
+      document.documentElement.lang = l;
+      document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+    })();
+  </script>
 </head>
 <body>
 
+<a class="skip" href="#main"><span data-l="ar">تخطَّ إلى المحتوى</span><span data-l="en">Skip to content</span></a>
 
-<header class="hero">
-  <img src="logo.png" alt="Design Store Logo" class="logo">
-  <h1>Design Store</h1>
-  <p>نحوّل أفكارك إلى تجارب رقمية احترافية</p>
-  <a href="https://wa.me/218922925816" class="cta">اطلب خدمتك الآن</a>
+<!-- ============ Header ============ -->
+<header class="site-header" id="top">
+  <div class="wrap header-row">
+    <a class="brand" href="#top" aria-label="DesignStore">
+      <img src="assets/brand/mark.png" alt="" width="40" height="35">
+      <span class="brand-name">DesignStore</span>
+    </a>
+
+    <nav class="nav" aria-label="القائمة">
+      <a href="#services"><span data-l="ar">الخدمات</span><span data-l="en">Services</span></a>
+      <a href="#work"><span data-l="ar">الأعمال</span><span data-l="en">Work</span></a>
+      <a href="#process"><span data-l="ar">طريقة العمل</span><span data-l="en">Process</span></a>
+      <a href="#about"><span data-l="ar">من أنا</span><span data-l="en">About</span></a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="lang" type="button" id="langToggle" aria-label="Switch language">
+        <span data-l="ar">EN</span><span data-l="en">عربي</span>
+      </button>
+      <a class="btn btn-sm btn-copper wa-link" href="https://wa.me/218922925816" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+        <span data-l="ar">تواصل</span><span data-l="en">Contact</span>
+      </a>
+    </div>
+  </div>
 </header>
 
-<section class="services reveal">
-  <h2>الخدمات</h2>
-  <div class="grid">
-    <div class="card">🎨<h3>تصميم جرافيك</h3><p>هوية بصرية ومواد تسويقية احترافية</p></div>
-    <div class="card">💻<h3>تصميم مواقع</h3><p>مواقع سريعة ومتجاوبة</p></div>
-    <div class="card">📋<h3>نماذج Tally</h3><p>نماذج ذكية لجمع البيانات</p></div>
-    <div class="card">🛠️<h3>صيانة كمبيوتر</h3><p>حلول سوفتوير وهاردوير</p></div>
+<main id="main">
+
+<!-- ============ Hero ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">
+        <span class="dot"></span>
+        <span data-l="ar">استوديو برمجيات وتصميم · ليبيا</span>
+        <span data-l="en">Software &amp; design studio · Libya</span>
+      </p>
+      <h1>
+        <span data-l="ar">من الفكرة<br><em>إلى التطبيق.</em></span>
+        <span data-l="en">From idea<br><em>to app.</em></span>
+      </h1>
+      <p class="lead">
+        <span data-l="ar">نصمّم ونبرمج برامج ويندوز وأنظمة إدارة ومواقع مؤسسات، بواجهات عربية متقنة. نتابع الفكرة حتى تعمل عندك فعلًا، ثم نسلّمك المشروع كاملًا.</span>
+        <span data-l="en">We design and build Windows apps, management systems and institutional websites with carefully crafted Arabic interfaces. We follow your idea until it actually runs for you, then hand over the complete project.</span>
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-copper wa-link" href="https://wa.me/218922925816" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+          <span data-l="ar">اطلب مشروعك على واتساب</span><span data-l="en">Start a project on WhatsApp</span>
+        </a>
+        <a class="btn btn-ghost" href="#work">
+          <span data-l="ar">شاهد أعمالنا</span><span data-l="en">See our work</span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <svg class="circuit" viewBox="0 0 400 300" preserveAspectRatio="none">
+        <path d="M0 60 H120 L160 100 H260"/><circle cx="268" cy="100" r="7"/>
+        <path d="M0 150 H90 L120 180 H200"/><circle cx="208" cy="180" r="7"/>
+        <path d="M0 240 H180"/><circle cx="188" cy="240" r="7"/>
+      </svg>
+      <figure class="device-window">
+        <div class="window-bar"><i></i><i></i><i></i><span>FileHound</span></div>
+        <img src="assets/work/filehound.jpg" alt="" width="1400" height="839" fetchpriority="high">
+      </figure>
+      <figure class="device-phone">
+        <img src="assets/work/mishkat-phone.jpg" alt="" width="390" height="844">
+      </figure>
+    </div>
+  </div>
+
+  <div class="wrap trust">
+    <p class="trust-label">
+      <span data-l="ar">جهات اختارت DesignStore</span><span data-l="en">Trusted by</span>
+    </p>
+    <ul class="trust-list">
+      <li><span data-l="ar">جامعة طبرق</span><span data-l="en">University of Tobruk</span></li>
+      <li><span data-l="ar">المنطقة الحرة طبرق</span><span data-l="en">Tobruk Free Zone</span></li>
+      <li><span data-l="ar">مؤسسة البرهان التعليمية</span><span data-l="en">Al-Burhan Educational Foundation</span></li>
+      <li><span data-l="ar">جمعية فتاة ليبيا</span><span data-l="en">Fatat Libya Association</span></li>
+    </ul>
   </div>
 </section>
 
-<section class="portfolio reveal">
-  <h2>بعض من أعمالي</h2>
-  <div class="grid">
-    <div class="card portfolio-item">
-      <img src="front-development.png" alt="web design">
-      <div class="overlay">موقع جامعة طبرق</div> https://tu.edu.ly
+<!-- ============ Services ============ -->
+<section class="section services" id="services">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="kicker">01 — <span data-l="ar">الخدمات</span><span data-l="en">Services</span></p>
+      <h2>
+        <span data-l="ar">ماذا نبني لك؟</span>
+        <span data-l="en">What we build</span>
+      </h2>
+    </header>
+
+    <div class="service-grid">
+      <article class="service reveal">
+        <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="28" rx="3"/><path d="M5 16h38M16 43h16M24 37v6"/><circle cx="10" cy="12.5" r="1"/><circle cx="14" cy="12.5" r="1"/></svg>
+        <h3><span data-l="ar">برامج ويندوز</span><span data-l="en">Windows apps</span></h3>
+        <p>
+          <span data-l="ar">برامج سطح مكتب سريعة تعمل دون إنترنت عند الحاجة، مع مثبّت احترافي وتحديثات تحفظ البيانات.</span>
+          <span data-l="en">Fast desktop software that can run fully offline, with a professional installer and data-safe updates.</span>
+        </p>
+        <p class="eg"><span data-l="ar">مثال:</span><span data-l="en">e.g.</span> FileHound</p>
+      </article>
+
+      <article class="service reveal">
+        <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="7" width="38" height="34" rx="3"/><path d="M17 7v34M5 17h12M5 25h12M23 15h14M23 22h10"/><rect x="23" y="28" width="14" height="7" rx="1.5"/></svg>
+        <h3><span data-l="ar">أنظمة إدارة</span><span data-l="en">Management systems</span></h3>
+        <p>
+          <span data-l="ar">منظومات ويب للمدارس ومراكز التدريب والأرشفة والشركات، فيها صلاحيات وتقارير ونسخ احتياطي وبوابات للمستخدمين.</span>
+          <span data-l="en">Web systems for schools, training centres, archiving and companies, with roles, reports, backups and user portals.</span>
+        </p>
+        <p class="eg"><span data-l="ar">مثال:</span><span data-l="en">e.g.</span> <span data-l="ar">مشكاة</span><span data-l="en">Mishkat</span></p>
+      </article>
+
+      <article class="service reveal">
+        <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c5 5 7.5 11 7.5 18S29 37 24 42M24 6c-5 5-7.5 11-7.5 18S19 37 24 42"/></svg>
+        <h3><span data-l="ar">مواقع مؤسسات</span><span data-l="en">Institutional websites</span></h3>
+        <p>
+          <span data-l="ar">مواقع للجامعات والمدارس والجمعيات والجهات الرسمية، بالعربية والإنجليزية، ولوحة تحكم يستطيع فريقك إدارتها بسهولة.</span>
+          <span data-l="en">Bilingual sites for universities, schools, NGOs and public bodies, with a dashboard your team can actually run.</span>
+        </p>
+        <p class="eg"><span data-l="ar">مثال:</span><span data-l="en">e.g.</span> <span data-l="ar">المنطقة الحرة طبرق</span><span data-l="en">Tobruk Free Zone</span></p>
+      </article>
+
+      <article class="service reveal">
+        <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l9 15-9 23-9-23z"/><path d="M15 20h18M24 20v23"/><circle cx="24" cy="14" r="2"/></svg>
+        <h3><span data-l="ar">هوية بصرية وتصميم</span><span data-l="en">Brand &amp; graphic design</span></h3>
+        <p>
+          <span data-l="ar">شعارات وهويات ومواد تسويقية متناسقة، تظهر بالمستوى نفسه على الورق والشاشة.</span>
+          <span data-l="en">Logos, identities and marketing material that hold together on paper and on screen.</span>
+        </p>
+      </article>
     </div>
-    <div class="card portfolio-item">
-      <img src="front-development.png" alt="web design">
-      <div class="overlay">موقع جمعية فتاة ليبيا</div> https://fatatlibya.ly
-    </div>
-    <div class="card portfolio-item">
-      <img src="webpage-list.png" alt="Foems">
-      <div class="overlay">نموذج لنادي الصقور</div> https://tally.so/r/ODj6Qg
+
+    <p class="side-service reveal">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wrench"/></svg>
+      <span data-l="ar"><strong>خدمة جانبية:</strong> صيانة الكمبيوتر وحل مشاكل السوفتوير والهاردوير.</span>
+      <span data-l="en"><strong>Also:</strong> computer maintenance, software and hardware troubleshooting.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============ Work ============ -->
+<section class="section work" id="work">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="kicker">02 — <span data-l="ar">الأعمال</span><span data-l="en">Work</span></p>
+      <h2>
+        <span data-l="ar">أعمال تعمل الآن عند أصحابها</span>
+        <span data-l="en">Work that is live and in use</span>
+      </h2>
+    </header>
+
+    <!-- products -->
+    <article class="product reveal">
+      <div class="product-media">
+        <img src="assets/work/filehound.jpg" alt="FileHound — واجهة البحث بالعربية" loading="lazy" width="1400" height="839">
+      </div>
+      <div class="product-copy">
+        <div class="product-title">
+          <img src="assets/work/filehound-logo.png" alt="" width="48" height="48">
+          <div>
+            <h3>FileHound</h3>
+            <p class="tag"><span data-l="ar">برنامج ويندوز</span><span data-l="en">Windows app</span></p>
+          </div>
+        </div>
+        <p>
+          <span data-l="ar">بحث ذكي في كل ملفات جهازك بالاسم أو بالكلمة أو بالمعنى، حتى داخل الصور والأرشيفات. يقرأ النصوص العربية من الصور، ويعمل بالكامل دون إنترنت.</span>
+          <span data-l="en">Smart search across every file on your PC, by name, word or meaning, even inside images and archives. Arabic OCR, fully offline.</span>
+        </p>
+        <ul class="chips">
+          <li>.NET · WPF</li><li>OCR</li><li><span data-l="ar">بحث دلالي</span><span data-l="en">Semantic search</span></li><li><span data-l="ar">دون إنترنت</span><span data-l="en">Offline</span></li>
+        </ul>
+        <div class="product-links">
+          <a class="btn btn-sm btn-light" href="https://github.com/TAWF33Q/FileHound-App/releases/latest" target="_blank" rel="noopener">
+            <span data-l="ar">تحميل البرنامج</span><span data-l="en">Download</span>
+          </a>
+          <a class="text-link" href="https://github.com/TAWF33Q/FileHound-App" target="_blank" rel="noopener">
+            <span data-l="ar">صفحة المشروع</span><span data-l="en">Project page</span>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <article class="product product-alt reveal">
+      <div class="product-media media-duo">
+        <img src="assets/work/mishkat.jpg" alt="مشكاة — لوحة تحكم المدرسة" loading="lazy" width="1440" height="900">
+        <img class="duo-phone" src="assets/work/mishkat-phone.jpg" alt="بوابة ولي الأمر على الهاتف" loading="lazy" width="390" height="844">
+      </div>
+      <div class="product-copy">
+        <div class="product-title">
+          <img src="assets/work/mishkat-logo.png" alt="" width="37" height="48">
+          <div>
+            <h3><span data-l="ar">مشكاة</span><span data-l="en">Mishkat</span></h3>
+            <p class="tag"><span data-l="ar">منظومة إدارة مدرسية</span><span data-l="en">School management system</span></p>
+          </div>
+        </div>
+        <p>
+          <span data-l="ar">منظومة متكاملة للطلاب وأولياء الأمور والمعلمين والامتحانات والمالية والشهادات، ومعها بوابة لولي الأمر تُثبَّت على الهاتف كتطبيق.</span>
+          <span data-l="en">One system for students, parents, teachers, exams, finance and certificates, plus a parent portal that installs on the phone as an app.</span>
+        </p>
+        <ul class="chips">
+          <li>Next.js</li><li>PWA</li><li><span data-l="ar">صلاحيات وأدوار</span><span data-l="en">Roles</span></li><li>Excel</li>
+        </ul>
+        <div class="product-links">
+          <a class="text-link" href="https://github.com/TAWF33Q/Mishkat-Showcase" target="_blank" rel="noopener">
+            <span data-l="ar">صفحة المشروع</span><span data-l="en">Project page</span>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- websites -->
+    <h3 class="sub-head reveal">
+      <span data-l="ar">مواقع مؤسسات</span><span data-l="en">Institutional websites</span>
+    </h3>
+    <div class="site-grid">
+      <a class="site-card reveal" href="https://tu.edu.ly" target="_blank" rel="noopener">
+        <div class="site-shot"><img src="assets/work/tobruk.jpg" alt="موقع جامعة طبرق" loading="lazy" width="1400" height="875"></div>
+        <div class="site-meta">
+          <h4><span data-l="ar">جامعة طبرق</span><span data-l="en">University of Tobruk</span></h4>
+          <span class="url">tu.edu.ly <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></span>
+        </div>
+      </a>
+      <a class="site-card reveal" href="https://tfz.org.ly" target="_blank" rel="noopener">
+        <div class="site-shot"><img src="assets/work/tfz.jpg" alt="موقع المنطقة الحرة طبرق" loading="lazy" width="1400" height="875"></div>
+        <div class="site-meta">
+          <h4><span data-l="ar">المنطقة الحرة طبرق</span><span data-l="en">Tobruk Free Zone</span></h4>
+          <span class="url">tfz.org.ly <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></span>
+        </div>
+      </a>
+      <a class="site-card reveal" href="https://alburhan.com.ly" target="_blank" rel="noopener">
+        <div class="site-shot"><img src="assets/work/alburhan.jpg" alt="موقع مؤسسة البرهان التعليمية" loading="lazy" width="1400" height="875"></div>
+        <div class="site-meta">
+          <h4><span data-l="ar">مؤسسة البرهان التعليمية</span><span data-l="en">Al-Burhan Educational Foundation</span></h4>
+          <span class="url">alburhan.com.ly <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></span>
+        </div>
+      </a>
+      <a class="site-card reveal" href="https://center.alburhan.com.ly" target="_blank" rel="noopener">
+        <div class="site-shot"><img src="assets/work/alburhan-center.jpg" alt="موقع مركز البرهان للتدريب والتطوير والاستشارات" loading="lazy" width="1400" height="875"></div>
+        <div class="site-meta">
+          <h4><span data-l="ar">مركز البرهان للتدريب والاستشارات</span><span data-l="en">Al-Burhan Training &amp; Consulting Centre</span></h4>
+          <span class="url">center.alburhan.com.ly <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></span>
+        </div>
+      </a>
+      <a class="site-card reveal" href="https://schl.alburhan.com.ly" target="_blank" rel="noopener">
+        <div class="site-shot"><img src="assets/work/alburhan-school.jpg" alt="موقع مدرسة البرهان النموذجية" loading="lazy" width="1400" height="875"></div>
+        <div class="site-meta">
+          <h4><span data-l="ar">مدرسة البرهان النموذجية</span><span data-l="en">Al-Burhan Model School</span></h4>
+          <span class="url">schl.alburhan.com.ly <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></span>
+        </div>
+      </a>
+      <a class="site-card reveal" href="https://fatatlibya.ly" target="_blank" rel="noopener">
+        <div class="site-shot"><img src="assets/work/fatatlibya.jpg" alt="موقع جمعية فتاة ليبيا" loading="lazy" width="1400" height="875"></div>
+        <div class="site-meta">
+          <h4><span data-l="ar">جمعية فتاة ليبيا</span><span data-l="en">Fatat Libya Association</span></h4>
+          <span class="url">fatatlibya.ly <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></span>
+        </div>
+      </a>
     </div>
   </div>
 </section>
 
-<section class="contact reveal">
-  <h2>تواصل معي</h2>
-  <div class="buttons">
-    <a href="https://wa.me/218922925816" target="_blank">WhatsApp</a>
-    <a href="https://t.me/TAWF33Q" target="_blank">Telegram</a>
-    <a href="mailto:figacoder@gmail.com">Email</a>
+<!-- ============ Process ============ -->
+<section class="section process" id="process">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="kicker">03 — <span data-l="ar">طريقة العمل</span><span data-l="en">Process</span></p>
+      <h2>
+        <span data-l="ar">أربع خطوات واضحة، بلا مفاجآت</span>
+        <span data-l="en">Four clear steps, no surprises</span>
+      </h2>
+    </header>
+    <ol class="steps">
+      <li class="reveal">
+        <span class="step-no">01</span>
+        <h3><span data-l="ar">نسمع الفكرة</span><span data-l="en">We listen</span></h3>
+        <p><span data-l="ar">محادثة قصيرة نفهم فيها ما تحتاجه فعلًا، ثم نتفق على النطاق والمدة والتكلفة كتابيًا.</span><span data-l="en">A short conversation to understand what you really need, then scope, timeline and cost agreed in writing.</span></p>
+      </li>
+      <li class="reveal">
+        <span class="step-no">02</span>
+        <h3><span data-l="ar">نصمّم أولًا</span><span data-l="en">We design first</span></h3>
+        <p><span data-l="ar">ترى شكل الواجهات قبل كتابة سطر كود، وتعدّل عليها حتى توافق.</span><span data-l="en">You see the screens before a line of code is written, and adjust until you approve.</span></p>
+      </li>
+      <li class="reveal">
+        <span class="step-no">03</span>
+        <h3><span data-l="ar">نبني ونختبر</span><span data-l="en">We build &amp; test</span></h3>
+        <p><span data-l="ar">تنفيذ على مراحل تتابعها بنفسك، واختبار حقيقي على بياناتك وأجهزتك.</span><span data-l="en">Built in stages you can follow, and tested for real on your data and devices.</span></p>
+      </li>
+      <li class="reveal">
+        <span class="step-no">04</span>
+        <h3><span data-l="ar">نسلّم وندعم</span><span data-l="en">We deliver &amp; support</span></h3>
+        <p><span data-l="ar">تسليم كامل مع التوثيق وتدريب فريقك، ونبقى معك بعد الإطلاق.</span><span data-l="en">Full hand-over with documentation and team training, and we stay with you after launch.</span></p>
+      </li>
+    </ol>
   </div>
 </section>
 
-<footer>
-  <p>© 2026 Design Store</p>
+<!-- ============ About ============ -->
+<section class="section about" id="about">
+  <div class="wrap about-grid">
+    <figure class="portrait reveal">
+      <img src="assets/tawfeeq.jpg" alt="TAWFEEQ — مؤسس DesignStore" width="469" height="469" loading="lazy">
+    </figure>
+    <div class="about-copy reveal">
+      <p class="kicker">04 — <span data-l="ar">من أنا</span><span data-l="en">About</span></p>
+      <h2>TAWFEEQ</h2>
+      <p class="role"><span data-l="ar">مؤسس DesignStore · مصمّم ومطوّر</span><span data-l="en">Founder of DesignStore · Designer &amp; developer</span></p>
+      <p>
+        <span data-l="ar">أصمّم وأبرمج كل مشروع بنفسي، من أول حديث عن الفكرة حتى يعمل عند العميل. عملت مع جامعات ومدارس ومؤسسات وجهات رسمية في ليبيا، وأحب أن أبني أدوات عربية تحترم من يستخدمها وتعمل فعلًا.</span>
+        <span data-l="en">I design and code every project myself, from the first conversation until it runs at the client's side. I've worked with universities, schools, foundations and public bodies in Libya, and I like building Arabic-first tools that respect their users and actually work.</span>
+      </p>
+      <ul class="values">
+        <li><span data-l="ar">واجهات عربية من اليمين لليسار بالكامل</span><span data-l="en">Truly right-to-left Arabic interfaces</span></li>
+        <li><span data-l="ar">خصوصية بياناتك أولًا</span><span data-l="en">Your data's privacy first</span></li>
+        <li><span data-l="ar">تسليم كامل بالتوثيق</span><span data-l="en">Complete, documented hand-over</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Contact ============ -->
+<section class="section contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-copy reveal">
+      <p class="kicker">05 — <span data-l="ar">تواصل</span><span data-l="en">Contact</span></p>
+      <h2>
+        <span data-l="ar">عندك فكرة؟<br>لنحوّلها إلى تطبيق.</span>
+        <span data-l="en">Got an idea?<br>Let's turn it into an app.</span>
+      </h2>
+      <p class="lead"><span data-l="ar">اكتب لنا فكرتك في رسالة على واتساب، وسنرد عليك بخطوة واضحة تبدأ بها.</span><span data-l="en">Send your idea in a WhatsApp message, and we'll reply with a clear first step.</span></p>
+      <a class="btn btn-copper btn-lg wa-link" href="https://wa.me/218922925816" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+        <span data-l="ar">راسلنا على واتساب</span><span data-l="en">Message us on WhatsApp</span>
+      </a>
+    </div>
+    <ul class="channels reveal">
+      <li>
+        <a href="https://wa.me/218922925816" class="wa-link" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+          <span class="ch-name">WhatsApp</span><span class="ch-val" dir="ltr">+218 92 292 5816</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://t.me/TAWF33Q" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tg"/></svg>
+          <span class="ch-name">Telegram</span><span class="ch-val" dir="ltr">@TAWF33Q</span>
+        </a>
+      </li>
+      <li>
+        <a href="mailto:figacoder@gmail.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg>
+          <span class="ch-name">Email</span><span class="ch-val" dir="ltr">figacoder@gmail.com</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/TAWF33Q" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gh"/></svg>
+          <span class="ch-name">GitHub</span><span class="ch-val" dir="ltr">TAWF33Q</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ Footer ============ -->
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <img class="footer-logo" src="assets/brand/logo-white.png" alt="DesignStore" width="132" height="86" loading="lazy">
+    <div class="footer-text">
+      <p class="credit">
+        <span data-l="ar">تصميم وتنفيذ DesignStore · من الفكرة إلى التطبيق</span>
+        <span data-l="en">Designed &amp; developed by DesignStore · From idea to app</span>
+      </p>
+      <p class="copy">
+        <span data-l="ar">جميع الحقوق محفوظة لـ DesignStore © 2026</span>
+        <span data-l="en">© 2026 DesignStore. All rights reserved.</span>
+      </p>
+    </div>
+    <a class="to-top" href="#top"><span data-l="ar">للأعلى</span><span data-l="en">Back to top</span> ↑</a>
+  </div>
 </footer>
 
-<script>
-// Scroll Animation
-const reveals = document.querySelectorAll('.reveal');
-window.addEventListener('scroll', () => {
-  reveals.forEach(el => {
-    const top = el.getBoundingClientRect().top;
-    if (top < window.innerHeight - 100) {
-      el.classList.add('active');
-    }
-  });
-});
-</script>
+<!-- floating WhatsApp -->
+<a class="wa-float wa-link" href="https://wa.me/218922925816" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+</a>
 
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.94 4.3 18.7 19.6c-.24 1.07-.88 1.34-1.78.83l-4.93-3.63-2.38 2.29c-.26.26-.48.48-.99.48l.35-5.02 9.14-8.26c.4-.35-.09-.55-.62-.2L6.2 13.2l-4.87-1.52c-1.06-.33-1.08-1.06.22-1.57l19.03-7.33c.88-.33 1.65.2 1.36 1.52z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M3 6h18v12H3z M3 7l9 7 9-7"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 16 16 8M9 8h7v7"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a4 4 0 0 0 5 5L21 13a6 6 0 0 1-7.6 1.4L7 20.8a2 2 0 0 1-2.8-2.8l6.4-6.4A6 6 0 0 1 12 4z"/></symbol>
+</svg>
+
+<script src="main.js" defer></script>
 </body>
 </html>

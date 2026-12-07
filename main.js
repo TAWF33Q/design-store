@@ -65,3 +65,9 @@
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   items.forEach(function (el) { io.observe(el); });
 })();
+
+// play one motion video at a time
+document.addEventListener('play', function (e) {
+  if (e.target.tagName !== 'VIDEO') return;
+  document.querySelectorAll('video').forEach(function (v) { if (v !== e.target) v.pause(); });
+}, true);

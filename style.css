@@ -371,6 +371,8 @@ html[dir="rtl"] .portrait::after { transform: translate(-14px, 14px); }
 .motion-card figcaption strong { color: #fff; font-size: 15px; }
 .motion-wide { grid-column: 2 / span 3; }
 .motion-wide video { aspect-ratio: 16 / 9; }
+.motion-share { align-self: flex-start; margin-top: 4px; font-size: 13px; font-weight: 700; color: #E9A877; text-decoration: none; }
+.motion-share:hover { color: #fff; text-decoration: underline; }
 .round-logo { border-radius: 50%; object-fit: cover; }
 @media (max-width: 1100px) { .motion-grid { grid-template-columns: repeat(3, 1fr); } .motion-wide { grid-column: 1 / -1; } }
 @media (max-width: 640px) { .motion-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } }

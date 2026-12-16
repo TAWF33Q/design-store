@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}} · {{KIND}} · DesignStore</title>
+  <meta name="description" content="{{DESC}}">
+  <meta name="theme-color" content="#1A202C">
+  <link rel="canonical" href="{{BASE}}watch/{{SLUG}}.html">
+  <meta property="og:type" content="video.other">
+  <meta property="og:site_name" content="DesignStore">
+  <meta property="og:title" content="{{TITLE}} · {{KIND}}">
+  <meta property="og:description" content="{{DESC}}">
+  <meta property="og:url" content="{{BASE}}watch/{{SLUG}}.html">
+  <meta property="og:image" content="{{BASE}}assets/motion/{{FILE}}.jpg">
+  <meta property="og:image:width" content="{{PW}}">
+  <meta property="og:image:height" content="{{PH}}">
+  <meta property="og:video" content="{{BASE}}assets/motion/{{FILE}}.mp4">
+  <meta property="og:video:secure_url" content="{{BASE}}assets/motion/{{FILE}}.mp4">
+  <meta property="og:video:type" content="video/mp4">
+  <meta property="og:video:width" content="{{W}}">
+  <meta property="og:video:height" content="{{H}}">
+  <meta property="og:locale" content="ar_LY">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../assets/brand/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="watch.css?v=1">
+</head>
+<body>
+  <header class="w-head">
+    <a class="w-brand" href="../" aria-label="DesignStore · الصفحة الرئيسية">
+      <img src="../assets/brand/mark-white.png" alt="" width="40" height="35">
+      <span>DesignStore</span>
+    </a>
+    <a class="w-back" href="../#work">أعمال أخرى</a>
+  </header>
+
+  <main class="w-main">
+    <div class="w-player w-{{ORIENT}}">
+      <video src="../assets/motion/{{FILE}}.mp4" poster="../assets/motion/{{FILE}}.jpg" controls playsinline preload="metadata" width="{{W}}" height="{{H}}"></video>
+    </div>
+    <div class="w-info">
+      <span class="w-kind">{{KIND}} · <span lang="en" dir="ltr">{{KIND_EN}}</span></span>
+      <h1>{{TITLE}}</h1>
+      <p class="w-en" lang="en" dir="ltr">{{TITLE_EN}}</p>
+      <p class="w-desc">{{DESC}}</p>
+      <div class="w-actions">
+        <a class="w-btn w-copper" href="{{WA}}" target="_blank" rel="noopener">أريد فيديو مشابهًا</a>
+        <button class="w-btn w-ghost" type="button" id="share">مشاركة الرابط</button>
+      </div>
+      <p class="w-note" id="note" role="status"></p>
+    </div>
+  </main>
+
+  <footer class="w-foot">جميع الحقوق محفوظة © DesignStore · <a href="../">tawf33q.github.io/design-store</a></footer>
+
+  <script>
+    document.getElementById('share').addEventListener('click', function () {
+      var url = location.href.split('#')[0], note = document.getElementById('note');
+      if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); return; }
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () {
+        note.textContent = 'نُسخ الرابط، يمكنك لصقه الآن.';
+      }, function () { note.textContent = url; });
+    });
+  </script>
+</body>
+</html>

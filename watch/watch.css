@@ -6,8 +6,8 @@ a { color: inherit; }
 .w-head { width: min(1200px, 100% - 40px); margin: 0 auto; padding: 18px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .w-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 20px; }
 .w-brand img { width: 40px; height: auto; }
-.w-back { color: #C9CEDA; text-decoration: none; font-size: 15px; padding: 10px 4px; }
-.w-back:hover { color: #FFFFFF; }
+.w-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #B5602A; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 700; transition: background .2s; }
+.w-back:hover { background: #CC7639; }
 .w-main { flex: 1; width: min(1200px, 100% - 40px); margin: 0 auto; padding: 8px 0 40px; display: flex; gap: 40px; align-items: center; justify-content: center; }
 .w-player video { display: block; width: 100%; height: auto; background: #000; border-radius: 16px; border: 1px solid #343D4F; }
 .w-main:has(.w-wide) { flex-direction: column; align-items: stretch; gap: 26px; }

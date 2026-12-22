@@ -79,5 +79,23 @@
   "kind": "نصيحة رقمية",
   "kind_en": "Digital tip",
   "desc": "فيديو قصير من DesignStore: علامات تقول إن موقعك يخسر زبائن دون أن تعلم، من الهاتف إلى زر التواصل."
+ },
+ {
+  "slug": "mishkat-problem-solution",
+  "file": "mishkat-problem-solution",
+  "title": "مشكاة · المشكلة والحل",
+  "title_en": "Mishkat · Problem & solution",
+  "kind": "إعلان",
+  "kind_en": "Ad",
+  "desc": "إعلان موشن جرافيك قصير لمنظومة مشكاة: مدير مدرسة غارق في الملفات والدرجات الضائعة، ثم الحل بضغطة زر، مع عرض تجربة مجانية."
+ },
+ {
+  "slug": "idea-to-delivery",
+  "file": "idea-to-delivery",
+  "title": "من الفكرة إلى التسليم",
+  "title_en": "From idea to delivery",
+  "kind": "خلف الكواليس",
+  "kind_en": "Behind the scenes",
+  "desc": "فيديو قصير من DesignStore يشرح مراحل العمل مع كل عميل: نسمع، ونصمّم، ونبني، ونسلّم."
  }
 ]

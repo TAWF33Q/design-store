@@ -9,6 +9,15 @@
   "desc": "فيديو موشن جرافيك يشرح مقترح المستودع الرقمي لجامعة طبرق: رفوف الكتب، والبحث، وصفحة الكتاب، وقارئ الكتاب، ولوحة مركز المعلومات."
  },
  {
+  "slug": "mishkat-ad",
+  "file": "mishkat-ad",
+  "title": "مشكاة · إعلان المنظومة",
+  "title_en": "Mishkat · System ad",
+  "kind": "إعلان",
+  "kind_en": "Ad",
+  "desc": "إعلان موشن جرافيك لمنظومة مشكاة لإدارة المدارس: لوحة الإدارة، والمواد الدراسية، والشهادات، وتطبيق ولي الأمر."
+ },
+ {
   "slug": "bahr-aldahab",
   "file": "bahr-aldahab",
   "title": "مدرسة بحر الذهب",
@@ -52,5 +61,23 @@
   "kind": "فيديو تعريفي بالمنظومة",
   "kind_en": "Product film",
   "desc": "فيديو تعريفي بمنظومة مشكاة لإدارة المدارس."
+ },
+ {
+  "slug": "excel-signs",
+  "file": "excel-signs",
+  "title": "5 علامات أن مؤسستك تجاوزت Excel",
+  "title_en": "5 signs you've outgrown Excel",
+  "kind": "نصيحة رقمية",
+  "kind_en": "Digital tip",
+  "desc": "فيديو قصير من DesignStore: خمس علامات تقول إن مؤسستك تجاوزت Excel وتحتاج نظامًا حقيقيًا."
+ },
+ {
+  "slug": "website-losing-customers",
+  "file": "website-losing-customers",
+  "title": "موقعك يخسر زبائن… وأنت لا تعلم",
+  "title_en": "Your website is losing customers",
+  "kind": "نصيحة رقمية",
+  "kind_en": "Digital tip",
+  "desc": "فيديو قصير من DesignStore: علامات تقول إن موقعك يخسر زبائن دون أن تعلم، من الهاتف إلى زر التواصل."
  }
 ]

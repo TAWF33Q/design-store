@@ -40,7 +40,7 @@
 
   <main class="w-main">
     <div class="w-player w-{{ORIENT}}">
-      <video src="../assets/motion/{{FILE}}.mp4" poster="../assets/motion/{{FILE}}.jpg" controls playsinline preload="metadata" width="{{W}}" height="{{H}}"></video>
+      <video src="../assets/motion/{{FILE}}.mp4" poster="../assets/motion/{{FILE}}.jpg" controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback oncontextmenu="return false" playsinline preload="metadata" width="{{W}}" height="{{H}}"></video>
     </div>
     <div class="w-info">
       <span class="w-kind">{{KIND}} · <span lang="en" dir="ltr">{{KIND_EN}}</span></span>

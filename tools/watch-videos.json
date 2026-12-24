@@ -97,5 +97,14 @@
   "kind": "خلف الكواليس",
   "kind_en": "Behind the scenes",
   "desc": "فيديو قصير من DesignStore يشرح مراحل العمل مع كل عميل: نسمع، ونصمّم، ونبني، ونسلّم."
+ },
+ {
+  "slug": "designstore-family",
+  "file": "designstore-family",
+  "title": "عائلة ديزاين ستور",
+  "title_en": "The DesignStore family",
+  "kind": "إعلان",
+  "kind_en": "Ad",
+  "desc": "إعلان موشن جرافيك من DesignStore: حكاية بيان ومشكاة وتواجد، وكيف يصبح كل عمل فردًا من العائلة، مع إطار أخير ينتظر اسم مشروعك."
  }
 ]

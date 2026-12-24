@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="watch.css?v=2">
+  <link rel="stylesheet" href="watch.css?v={{CSS}}">
 </head>
 <body>
   <header class="w-head">
@@ -40,7 +40,7 @@
 
   <main class="w-main">
     <div class="w-player w-{{ORIENT}}">
-      <video src="../assets/motion/{{FILE}}.mp4" poster="../assets/motion/{{FILE}}.jpg" controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback oncontextmenu="return false" playsinline preload="metadata" width="{{W}}" height="{{H}}"></video>
+      <video src="../assets/motion/{{FILE}}.mp4"{{HLS}} poster="../assets/motion/{{FILE}}.jpg" controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback oncontextmenu="return false" playsinline preload="{{PRELOAD}}" width="{{W}}" height="{{H}}"></video>
     </div>
     <div class="w-info">
       <span class="w-kind">{{KIND}} · <span lang="en" dir="ltr">{{KIND_EN}}</span></span>
@@ -66,6 +66,6 @@
         note.textContent = 'نُسخ الرابط، يمكنك لصقه الآن.';
       }, function () { note.textContent = url; });
     });
-  </script>
+  </script>{{PLAYER}}
 </body>
 </html>

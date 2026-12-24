@@ -83,7 +83,7 @@
       var f = b.dataset.file, poster = 'assets/motion/' + f + '.jpg';
       video.pause();
       video.setAttribute('poster', poster);
-      video.src = 'assets/motion/' + f + '.mp4';
+      DSPlayer.set(video, { mp4: 'assets/motion/' + f + '.mp4', hls: b.dataset.hls });
       video.width = +b.dataset.w; video.height = +b.dataset.h;
       if (backdrop) backdrop.style.backgroundImage = "url('" + poster + "')";
       set('mfKind', b.dataset.kindAr, b.dataset.kindEn);
